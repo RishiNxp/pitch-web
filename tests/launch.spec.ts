@@ -45,7 +45,10 @@ test('home offers all architectures, help, and usable controls at narrow widths'
   }
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 760 });
-    expect(await page.locator('.web-home').evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+    const home = page.locator('.web-home');
+    await expect(home).toHaveCSS('transition-duration', '0s');
+    const overflow = await home.evaluate(el => el.scrollWidth - el.clientWidth);
+    expect(overflow, 'Horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(0);
     await button(page, 'Install help').focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('dialog')).toContainText('About This Mac');
@@ -160,6 +163,11 @@ test('a direct editor URL and the download page work without WebGL', async ({ pa
   await button(page, 'Return to Pitch home').click();
   await expect(page.locator('.chrome-traveler img')).toBeVisible();
   await expect(page.locator('.download-links a')).toHaveCount(3);
+  await page.setViewportSize({width: 320, height: 980});
+  await page.goto('./#downloads');
+  await expect(page.locator('.download-links a').last()).toBeInViewport();
+  await expect(page.locator('.chrome-traveler img')).toBeVisible();
+  expect(await page.locator('.web-home').evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
 });
 
 test('complete a guided compound drive with a tensioner, dimension, gears and RPM', async ({page}) => {

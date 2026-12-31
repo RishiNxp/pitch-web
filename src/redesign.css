@@ -483,7 +483,7 @@ button:disabled { cursor: default; opacity: .42; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 80ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
 }
 
 .belt-hit-area { stroke-width: 30px; }
