@@ -1,7 +1,5 @@
 {
-  "name": "pitch-web",
+  "name": "pitch-drivetrain",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist"
-  }
+  "pages_build_output_dir": "./dist"
 }
