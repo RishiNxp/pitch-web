@@ -1,6 +1,6 @@
 # Pitch for the web
 
-[Open the editor](https://pitch-drivetrain.pages.dev/#editor) · [Get Pitch for Windows and Mac](https://pitch-drivetrain.pages.dev/#downloads)
+[Open the editor](https://pitch-app.pages.dev/#editor) · [Get Pitch for Windows and Mac](https://pitch-app.pages.dev/#downloads)
 
 Design a drivetrain in your browser. Add pulleys and gears, adjust belt tooth counts, attach tensioners and check shaft speeds. Start a **Guided build** to practice in a separate workspace. Use **Tips** in the editor for searchable instructions or to replay the tutorial.
 
@@ -29,11 +29,11 @@ The browser tests run against a local production preview by default. To verify a
 
 ## Deploy
 
-Cloudflare Pages automatically publishes [pitch-drivetrain.pages.dev](https://pitch-drivetrain.pages.dev/) on every push or merge to **RishiNxp/pitch-web** on **main**. Changes to other repositories or branches do not publish this site. Preview builds are disabled.
+Cloudflare Pages automatically publishes [pitch-app.pages.dev](https://pitch-app.pages.dev/) on every push or merge to **RishiNxp/pitch-web** on **main**. Changes to other repositories or branches do not publish this site. Preview builds are disabled.
 
-The **pitch-drivetrain** project builds from the repository root with Node 24. Cloudflare runs `npm test && npm run build && npm run check:downloads` and publishes **dist** only on success. The app requires no runtime credentials. Security headers live in `public/_headers`. Check the deployment status and commit in **Workers & Pages → pitch-drivetrain → Deployments**.
+The **pitch-app** project builds from the repository root with Node 24. Cloudflare runs `npm test && npm run build && npm run check:downloads` and publishes **dist** only on success. The app requires no runtime credentials. Security headers live in `public/_headers`. Check the deployment status and commit in **Workers & Pages → pitch-app → Deployments**.
 
-GitHub Actions independently runs the browser suite and checks the release assets before publishing the [GitHub Pages fallback](https://rishinxp.github.io/pitch-web/). Verify both sites after changes. For rollback, revert the website commit on main and verify both builds. To move an existing layout, open it on its original site and export it with **Save file** first.
+GitHub Actions independently runs the browser suite and checks the release assets before publishing the [GitHub Pages fallback](https://rishinxp.github.io/pitch-web/). The [previous Cloudflare site](https://pitch-drivetrain.pages.dev/) also receives updates so existing users can recover their browser autosaves. Verify all three addresses after changes. For rollback, revert the website commit on main and verify all deployments. To move an existing layout, open it on its original site and export it with **Save file** first.
 
 ## Updating downloads
 
