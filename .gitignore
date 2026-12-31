@@ -10,3 +10,9 @@ artifacts/
 
 .codex/
 .agents/
+
+.wrangler/
+.dev.vars*
+.env*
+playwright-report/
+test-results/

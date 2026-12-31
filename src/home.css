@@ -1,0 +1,168 @@
+/* Keep the introductory artwork clear of the editor controls and download targets. */
+.welcome-shell { min-height: 0; }
+.web-home {
+  --muted-copy: #bdbfc5;
+  --edge: #ffffff29;
+  --hover: #ffffff0c;
+  --focus: #ff858d;
+  flex: 1 0 auto;
+  padding: clamp(24px, 4.5vh, 58px) 6vw clamp(24px, 4vh, 54px);
+}
+.web-home::after { display: none; }
+.web-home .pitch-mast { font-size: 26px; }
+.web-home nav { margin-left: auto; display: flex; gap: clamp(18px, 3vw, 48px); }
+.web-home nav button {
+  border: 0;
+  padding: 10px 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.web-home nav button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.web-home :is(a,button):focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.web-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(48px, 8vh, 112px);
+  flex: 1;
+}
+.web-hero .pitch-intro { max-width: 60%; }
+.web-hero h1 { font-size: clamp(64px, min(7.6vw, 12vh), 144px); font-weight: 550; }
+.web-hero .pitch-intro p { color: var(--muted-copy); max-width: 37ch; margin: 26px 0 30px; font-size: clamp(17px, 1.45vw, 23px); }
+.web-hero .chrome-traveler { inset: 0 -4vw 0 47%; }
+.web-hero .chrome-traveler img { width: min(80%, 45vh); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.web-home .pitch-launch { flex-wrap: wrap; }
+.web-home .pitch-launch button {
+  min-height: 50px;
+  justify-content: center;
+  padding: 12px 20px;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 8px;
+}
+.web-home .open-layout { background: transparent; border-color: var(--edge); color: inherit; }
+.web-home .open-layout:hover, .download-links a:hover { background: var(--hover); }
+.web-downloads {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 3fr;
+  align-items: center;
+  padding-top: clamp(20px, 3vh, 44px);
+  border-top: 1px solid var(--edge);
+  row-gap: 22px;
+}
+.web-downloads h2, .install-guide h2 { font-size: 22px; letter-spacing: -.04em; font-weight: 550; margin: 0; }
+.web-downloads p, .download-links small { color: var(--muted-copy); font-size: 14px; margin: 4px 0 0; }
+.download-links { display: grid; grid-template-columns: repeat(3, 1fr); }
+.download-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px clamp(18px, 2.6vw, 56px);
+  color: inherit;
+  text-decoration: none;
+  border-left: 1px solid var(--edge);
+}
+.download-links small { display: block; }
+.download-links strong { font-weight: 550; font-size: 18px; }
+.download-links svg { flex: none; }
+.download-links a:hover svg { color: var(--focus); }
+.web-downloads .download-notes { grid-column: 1/-1; margin: 0; font-size: 13px; line-height: 1.55; text-wrap: pretty; }
+.install-guide a { display: inline-block; margin: 8px 22px 0 0; color: inherit; text-underline-offset: 4px; }
+.install-guide h3 { margin-bottom: 0; }
+.install-guide h3 + p { margin-top: 6px; }
+.install-guide button { display: grid; place-content: center; cursor: pointer; }
+[data-theme=light] .web-home { --edge: #13192240; --hover: #252d3e09; --muted-copy: #414851; --focus: #992732; }
+[data-theme=light] .web-hero .chrome-traveler img { mix-blend-mode: multiply; }
+@media (max-width: 1000px) {
+  .web-downloads { grid-template-columns: 1fr; }
+  .web-downloads > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+  .download-links a:first-child { border: 0; padding-left: 0; }
+  .download-links a:last-child { padding-right: 0; }
+  .web-hero .pitch-launch button { padding-inline: 14px; }
+}
+@media (max-width: 760px) {
+  .web-home { padding: 16px 6vw 28px; }
+  .web-home .pitch-mast { gap: 5px; font-size: 21px; }
+  .web-home .pitch-mast img { width: 34px; }
+  .web-home nav { gap: 16px; }
+  .web-home nav button { font-size: 14px; }
+  .web-hero { flex-direction: column; align-items: stretch; padding-block: 0 32px; }
+  .web-hero .chrome-traveler { position: relative; inset: auto; height: clamp(155px, 28svh, 300px); }
+  .web-hero .chrome-traveler img { width: auto; height: 92%; }
+  .web-hero .pitch-intro { max-width: none; width: 100%; }
+  .web-hero h1 { font-size: clamp(45px, 12.8vw, 72px); }
+  .web-hero .pitch-intro p { margin: 16px 0 22px; font-size: 17px; }
+  .web-downloads { row-gap: 14px; }
+  .download-links { grid-template-columns: 1fr; }
+  .download-links a, .download-links a:first-child { border: 0; border-bottom: 1px solid var(--edge); padding: 13px 2px; }
+  .download-links strong { font-size: 16px; }
+  .download-links small { display: inline; margin-left: 12px; }
+}
+@media (max-width: 460px) {
+  .web-home .pitch-launch button { width: 100%; }
+  .web-home nav { gap: 12px; }
+  .web-home nav button { font-size: 13px; }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .web-hero .chrome-traveler { left: 54%; }
+  .web-home .pitch-launch button { font-size: 15px; padding-inline: 12px; }
+}
+@media (max-height: 619px), (max-width: 900px) {
+  #root:has(.app-shell) { overflow: auto; }
+}
+@media (max-width: 900px) {
+  .app-shell .topbar { gap: 8px; padding-inline: 10px; }
+  .app-shell .brand-name small, .app-shell .topbar-spacer { display: none; }
+  .app-shell .topbar-controls { margin-left: auto; gap: 4px; }
+  .app-shell .topbar-action { padding-inline: 8px; }
+  .app-shell .toolbar { flex-wrap: wrap; gap: 4px; padding: 4px 8px; }
+  .app-shell .toolbar-group { gap: 2px; }
+  .app-shell .toolbar .tool-button { padding: 0 5px; }
+  .app-shell .toolbar .toolbar-divider { display: none; }
+  .app-shell .toolbar-more-menu { left: auto; right: 0; }
+}
+@media (max-width: 700px) {
+  .app-shell { min-height: 660px; }
+  .app-shell .topbar { flex: none; min-height: 54px; height: auto; flex-wrap: nowrap; }
+  .app-shell .brand { gap: 0; }
+  .app-shell .brand-name, .app-shell .topbar-action svg { display: none; }
+  .app-shell .brand-mark { width: 32px; height: 32px; flex-basis: 32px; }
+  .app-shell .topbar-controls { flex-wrap: wrap; justify-content: end; }
+  .app-shell .topbar-action { font-size: 12px; padding-inline: 6px; }
+  .app-shell .toolbar-group.primary-tools { flex: 1 0 100%; justify-content: space-around; }
+  .app-shell .toolbar-group.primary-tools .tool-button { flex: 1; }
+  .app-shell .toolbar-more { margin-right: 0; }
+  .app-shell .toolbar-more-menu { left: 0; right: auto; }
+  .app-shell .more-tools-button { padding-inline: 5px; }
+  .app-shell .toolbar .view-tools { gap: 1px; }
+  .app-shell .toolbar .icon-button { width: 34px; }
+  .app-shell .toolbar .tool-button { min-width: 32px; }
+  .app-shell .workspace-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(245px, 1fr) minmax(180px, 38%); }
+  .app-shell .workspace-shell.collapsed { grid-template-rows: minmax(0, 1fr); }
+  .app-shell .center-workspace { grid-area: 1 / 1; }
+  .app-shell .inspector-panel { grid-area: 2 / 1; overflow: auto; border-top: 1px solid var(--line); }
+  .app-shell .inspector-scroll { flex: none; overflow: visible; }
+  .app-shell .practice-guide { max-height: 100px; padding: 6px 10px; }
+  .app-shell .practice-guide h2 { font-size: 14px; }
+  .app-shell .practice-guide p { font-size: 12px; }
+  .app-shell .practice-guide button { padding: 5px 8px; font-size: 13px; }
+  .app-shell .rpm-board summary { padding-block: 8px; }
+  .app-shell .canvas-status { padding-inline: 8px; }
+  .app-shell .canvas-shortcuts { display: none; }
+  .install-guide { padding: 18px; }
+}
+.more-tools-button::after { display: none; }
+@media (min-width: 1051px) and (max-width: 1400px) {
+  .app-shell .toolbar { gap: 6px; padding-inline: 10px; }
+  .app-shell .toolbar .tool-button { gap: 5px; padding-inline: 7px; }
+  .app-shell .toolbar .tool-button kbd { display: none; }
+  .app-shell .toolbar-more.expanded .toolbar-more-menu { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .web-home .download-links small { margin-left: 6px; font-size: 13px; }
+}

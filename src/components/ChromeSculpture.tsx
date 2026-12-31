@@ -48,7 +48,7 @@ vec4 shade(vec2 uv,out bool edge){
     if(stepSize<.0015 || d>5.)break;
     d+=stepSize*.71;
   }
-  if(d>5. || surface(p)>.004){edge=closest<9.6/min(size.x,size.y);return vec4(0.);}
+  if(d>5. || surface(p)>.004){edge=closest<6.7/min(size.x,size.y);return vec4(0.);}
   vec2 e=vec2(.002,0.);
   vec3 n=normalize(vec3(surface(p+e.xyy)-surface(p-e.xyy),surface(p+e.yxy)-surface(p-e.yxy),surface(p+e.yyx)-surface(p-e.yyx)));
   edge=abs(n.z)<.48;
@@ -63,7 +63,7 @@ vec4 shade(vec2 uv,out bool edge){
   return vec4(metal,1.);
 }
 void main(){
-  float pixel=4.8/min(size.x,size.y);
+  float pixel=3.35/min(size.x,size.y);
   vec2 uv=(gl_FragCoord.xy-.5*size)*pixel;
   bool edge;
   vec4 color=shade(uv,edge);
@@ -105,8 +105,9 @@ export default function ChromeSculpture() {
     const stage=canvas.parentElement!.parentElement!;
     function track(event:PointerEvent){
       if(motion.matches || event.pointerType==='touch')return;
+      const bounds=canvas.getBoundingClientRect();
+      if(event.clientX<bounds.left || event.clientX>bounds.right || event.clientY<bounds.top || event.clientY>bounds.bottom){reset();return;}
       hovering=true;
-      const bounds=stage.getBoundingClientRect();
       target.x=2*(event.clientX-bounds.left)/bounds.width-1;
       target.y=1-2*(event.clientY-bounds.top)/bounds.height;
     }
@@ -127,19 +128,17 @@ export default function ChromeSculpture() {
         const scale=Math.min(window.devicePixelRatio||1,2,2560/Math.max(canvas.clientWidth,canvas.clientHeight,1));
         const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));
         if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
-        const xRange=Math.max(.15,2.4*w/Math.min(w,h)-1.1);
+        const xRange=1.04;
         const phase=(elapsed+22.5)%36;
         const ease=(value:number)=>{const x=Math.max(0,Math.min(1,value));return x*x*(3-2*x)};
         const pose=motion.matches?1:ease((phase-19)/4.4)*(1-ease((phase-28)/7.5));
         const mix=(a:number,b:number)=>a+(b-a)*pose;
-        const x=xRange*.60;
-        const y=.28;
         gl.viewport(0,0,w,h);gl.uniform2f(size,w,h);gl.uniform1f(time,elapsed);gl.uniform1f(logo,pose);
         const [ax,ay,bx,by]=launchFlight(elapsed,xRange);
-        const positions=[mix(ax,x-.26),mix(ay,y-.26),mix(bx,x+.28),mix(by,y+.29)];
+        const positions=[mix(ax*.58,-.36),mix(ay*.5,-.31),mix(bx*.58,.43),mix(by*.5,.44)];
         const free=elapsed<5.5?0:1-pose;
-        const mouseX=target.x*2.4*w/Math.min(w,h);
-        const mouseY=target.y*2.4*h/Math.min(w,h);
+        const mouseX=target.x*1.675*w/Math.min(w,h);
+        const mouseY=target.y*1.675*h/Math.min(w,h);
         for(let i=0;i<2;i++){
           const j=2*i;
           const dx=mouseX-positions[j],dy=mouseY-positions[j+1];
@@ -165,4 +164,3 @@ export default function ChromeSculpture() {
   },[]);
   return <div className="chrome-traveler" aria-hidden="true"><canvas ref={ref}/><img src="./pitch-logo.png" alt=""/></div>;
 }
-
